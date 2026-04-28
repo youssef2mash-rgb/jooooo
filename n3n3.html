@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نعنع ويب - اختبار المكافأة</title>
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url("joo.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* إخفاء الصفحات */
+        .page { display: none; width: 100%;}
+        .page.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+
+        h2 { color: #00d2ff; margin-bottom: 20px; }
+        label { font-size: 1.2rem; display: block; margin-bottom: 15px; }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            outline: none;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 15px 45px;
+            background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,210,255,0.4); }
+
+        /* ستايل صفحة المكافأة */
+        #reward-img { 
+            max-width: 100%; 
+            border-radius: 15px; 
+            border: 4px solid #ffcc00; 
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gift-btn {
+            background: linear-gradient(45deg, #ffcc00, #ff9900);
+            color: #000;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="page active" id="page-start">
+            <h1>نعنع ويب</h1>
+            <p>جاوب على الأسئلة عشان تاخد المكافأة</p>
+            <button class="btn" onclick="showPage('page-quiz')">ابدأ الآن</button>
+        </div>
+
+        <div class="page" id="page-quiz">
+            <form id="quizForm" action="https://formspree.io/f/youssef2mash@gmail.com" method="POST">
+                <div id="questions-container">
+                    <div class="q-step" id="q1">
+                        <h2>السؤال 1</h2>
+                        <label>هل ضروري تعليم حبيبتك او صاحبتك السواقه؟</label>
+                        <input type="text" name="سؤال 1" required>
+                        <button type="button" class="btn" onclick="nextQuestion(2)">التالي</button>
+                    </div>
+
+                    <div class="q-step" id="q2" style="display:none;">
+                        <h2>السؤال 2</h2>
+                        <label>هل جمعه بتاعه بيقف؟</label>
+                        <input type="text" name="سؤال 2" required>
+                        <button type="button" class="btn" onclick="nextQuestion(3)">التالي</button>
+                    </div>
+
+                    <div class="q-step" id="q3" style="display:none;">
+                        <h2>السؤال 3</h2>
+                        <label>لو عايز صوره اخت موكشا عريانه دوس 10</label>
+                        <input type="text" name="سؤال 3" required>
+                        <button type="button" class="btn" onclick="nextQuestion(4)">التالي</button>
+                    </div>
+
+                    <div class="q-step" id="q4" style="display:none;">
+                        <h2>السؤال 4</h2>
+                        <label>هل ينفع تنزل من علي ظوبري؟</label>
+                        <input type="text" name="سؤال 4" required>
+                        <button type="button" class="btn" onclick="nextQuestion(5)">التالي</button>
+                    </div>
+
+                    <div class="q-step" id="q5" style="display:none;">
+                        <h2>السؤال 5</h2>
+                        <label>هل التهامي انسان ام هو ابو غربان؟</label>
+                        <input type="text" name="سؤال 5" required>
+                        <button type="submit" class="btn">احصل على المكافأة</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="page" id="page-reward">
+            <h2 style="color: #ffcc00;">المكافأة اهي يا عرص</h2>
+            <img src="joo (2).jpeg" id="reward-img" alt="المكافأة">
+            <br>
+            <a href="https://www.xnxx.com/" target="_blank" class="btn gift-btn" id="gift-btn-final">احصل على الهدية 🔥</a>
+        </div>
+    </div>
+
+    <script>
+        // دالة التنقل بين الصفحات الكبيرة
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // دالة التنقل بين الأسئلة داخل صفحة الكويز
+        function nextQuestion(num) {
+            document.querySelectorAll('.q-step').forEach(q => q.style.display = 'none');
+            document.getElementById('q' + num).style.display = 'block';
+        }
+
+        // عند إرسال الفورم
+        const form = document.getElementById('quizForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // إرسال للإيميل في الخلفية
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            });
+
+            // الانتقال لصفحة المكافأة فوراً
+            showPage('page-reward');
+        });
+        
+    </script>
+
+</body>
+</html>
